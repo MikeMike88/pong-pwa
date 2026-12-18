@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <title>Pong</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="description" content="Pong: против компьютера или вдвоём на одном телефоне">
+  <meta name="theme-color" content="#0b1016">
+  <meta name="color-scheme" content="dark">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-title" content="Pong">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/icon-180.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <div id="stage"><canvas id="field"></canvas></div>
+
+  <button id="pause" class="pause" aria-label="Пауза" hidden><i></i><i></i></button>
+
+  <main id="menu" class="panel">
+    <h1>Pong</h1>
+    <button id="play-solo" class="primary">Против компьютера</button>
+    <fieldset class="levels">
+      <legend>Сложность</legend>
+      <label><input type="radio" name="level" value="easy"><span>Легко</span></label>
+      <label><input type="radio" name="level" value="medium" checked><span>Средне</span></label>
+      <label><input type="radio" name="level" value="hard"><span>Сложно</span></label>
+    </fieldset>
+    <button id="play-duo">Вдвоём на одном экране</button>
+    <button id="sound" class="quiet">Звук включён</button>
+    <p id="install" hidden>Чтобы установить, откройте меню «Поделиться» и выберите «На экран „Домой“».</p>
+    <p id="status" class="status"></p>
+  </main>
+
+  <section id="paused" class="panel" hidden>
+    <h2>Пауза</h2>
+    <button id="resume" class="primary">Продолжить</button>
+    <button id="paused-menu">В меню</button>
+  </section>
+
+  <section id="over" class="panel" hidden>
+    <h2 id="result"></h2>
+    <p id="final" class="final"></p>
+    <button id="again" class="primary">Ещё раз</button>
+    <button id="over-menu">В меню</button>
+  </section>
+</body>
+</html>

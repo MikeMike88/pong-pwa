@@ -1,0 +1,141 @@
+:root {
+  --bg: #0b1016;
+  --raised: #18212b;
+  --text: #f4f7fa;
+  --muted: #93a3b3;
+  --accent: #4fd8c4;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+}
+
+[hidden] { display: none !important; }
+
+html,
+body {
+  height: 100%;
+  overflow: hidden;
+  overscroll-behavior: none;
+  background: var(--bg);
+  color: var(--text);
+  font: 17px/1.4 ui-rounded, system-ui, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-touch-callout: none;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+#stage {
+  position: fixed;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  touch-action: none;
+}
+
+canvas { display: block; }
+canvas.framed { outline: 1px solid #26313d; }
+
+.panel {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  overflow-y: auto;
+  padding:
+    calc(24px + env(safe-area-inset-top))
+    calc(24px + env(safe-area-inset-right))
+    calc(24px + env(safe-area-inset-bottom))
+    calc(24px + env(safe-area-inset-left));
+  background: rgb(11 16 22 / 0.78);
+  text-align: center;
+}
+
+/* Центрирование отступами: в отличие от justify-content не срезает верх при прокрутке. */
+.panel > :first-child { margin-top: auto; }
+.panel > :last-child { margin-bottom: auto; }
+.panel > * { width: 100%; max-width: 320px; flex-shrink: 0; }
+
+h1 { font-size: 72px; line-height: 1; letter-spacing: -0.03em; padding-bottom: 20px; }
+h2 { font-size: 36px; line-height: 1.15; }
+
+button {
+  min-height: 54px;
+  padding: 0 20px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--raised);
+  color: var(--text);
+  font: inherit;
+  font-weight: 600;
+  touch-action: manipulation;
+  cursor: pointer;
+}
+
+button:active { opacity: 0.7; }
+button.primary { background: var(--accent); color: #06201c; }
+button.quiet { min-height: 44px; background: none; color: var(--muted); }
+
+.levels {
+  display: flex;
+  min-width: 0;
+  padding: 4px;
+  border: 0;
+  border-radius: 16px;
+  background: var(--raised);
+}
+
+.levels legend,
+.levels input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.levels label { flex: 1; cursor: pointer; }
+
+.levels span {
+  display: grid;
+  place-items: center;
+  min-height: 44px;
+  border-radius: 12px;
+  color: var(--muted);
+  font-size: 16px;
+}
+
+.levels input:checked + span { background: #2c3947; color: var(--text); }
+
+button:focus-visible,
+.levels input:focus-visible + span {
+  outline: 3px solid var(--text);
+  outline-offset: 2px;
+}
+
+.final { font-size: 56px; font-weight: 700; line-height: 1.1; padding-bottom: 12px; }
+#install { color: var(--muted); font-size: 15px; }
+.status { min-height: 1.4em; color: var(--muted); font-size: 13px; }
+
+.pause {
+  position: fixed;
+  top: 50%;
+  right: calc(8px + env(safe-area-inset-right));
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px;
+  width: 48px;
+  min-height: 48px;
+  margin-top: -24px;
+  padding: 0;
+  border-radius: 50%;
+  background: rgb(24 33 43 / 0.85);
+}
+
+.pause i { width: 4px; height: 16px; border-radius: 2px; background: var(--muted); }
